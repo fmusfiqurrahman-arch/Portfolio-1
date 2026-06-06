@@ -66,7 +66,7 @@ body.light .about-text { color: #444; }
 body.light .mock-kpi-val { color: #1A1A1A; }
 body.light .footer-copy { color: #666; }
 body.light .nav-link { color: #555; }
-body.light .nav-link:hover,.body.light .nav-link.active { color: #1A1A1A; }
+body.light .nav-link:hover,body.light .nav-link.active { color: #1A1A1A; }
 body.light .section-label { color: var(--gold); }
 
 /* ═══ RESET ═════════════════════════════════════════ */
@@ -80,11 +80,6 @@ button{font-family:var(--sans)}
 /* Noise */
 body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:1;opacity:.18}
 
-/* ═══ CURSOR ════════════════════════════════════════ */
-.cursor{position:fixed;top:0;left:0;pointer-events:none;z-index:10000}
-.cursor-dot{position:absolute;width:8px;height:8px;background:var(--gold);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 8px var(--gold)}
-.cursor-ring{position:absolute;width:36px;height:36px;border:1.5px solid var(--gold);border-radius:50%;transform:translate(-50%,-50%);transition:width .25s,height .25s,opacity .25s;opacity:0.6}
-.cursor-ring.hovered{width:56px;height:56px;opacity:.35}
 
 /* ═══ REVEAL ════════════════════════════════════════ */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
@@ -404,7 +399,7 @@ footer{padding:32px 60px;border-top:1px solid var(--border);background:var(--bg)
 .edit-apply:hover{opacity:.85}
 
 /* ═══ RESPONSIVE ════════════════════════════════════ */
-@media(hover:none){body,button{cursor:auto!important}.cursor{display:none!important}}
+@media(hover:none){body,button{cursor:auto!important}}
 @media(max-width:1024px){
   .services-grid{grid-template-columns:1fr 1fr}
   .case-item{grid-template-columns:60px 1fr;gap:20px}
@@ -780,6 +775,7 @@ footer{padding:32px 60px;border-top:1px solid var(--border);background:var(--bg)
       <div class="section-label reveal">Case Studies</div>
       <h2 class="section-title reveal d1">Real Problems.<br>Real Solutions.</h2>
     </div>
+    <div class="case-list">
     <!-- Case 1: Custom Website -->
       <div class="case-item reveal" onclick="toggleCase(this)">
         <div class="case-num">01</div>
@@ -878,6 +874,7 @@ footer{padding:32px 60px;border-top:1px solid var(--border);background:var(--bg)
           <div class="case-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
         </div>
       </div>
+    </div><!-- /.case-list -->
   </div>
 </section>
 
@@ -1188,6 +1185,7 @@ footer{padding:32px 60px;border-top:1px solid var(--border);background:var(--bg)
 </div>
 
 <script>
+
 /* ─── Navbar ─── */
 const nav=document.getElementById('navbar');
 const navLinks=document.querySelectorAll('.nav-link');
@@ -1328,7 +1326,6 @@ function selectBudget(btn){
 document.getElementById('editToggle').addEventListener('click',()=>document.getElementById('editPanel').classList.toggle('open'));
 document.getElementById('applyBtn').addEventListener('click',()=>{
   document.getElementById('editLogo').textContent=document.getElementById('iLogo').value;
-  document.querySelector('.nav-logo').textContent=document.getElementById('iLogo').value;
   document.getElementById('editName').textContent=document.getElementById('iName').value;
   document.getElementById('editRole').textContent=document.getElementById('iRole').value;
   document.getElementById('editDesc').textContent=document.getElementById('iDesc').value;
@@ -1339,10 +1336,6 @@ document.getElementById('applyBtn').addEventListener('click',()=>{
   const newEmail=document.getElementById('iEmail').value;
   const editEmailEl=document.getElementById('editEmail');
   if(editEmailEl){editEmailEl.textContent=newEmail;editEmailEl.href='mailto:'+newEmail;}
-  const editContactEmailEl=document.getElementById('editContactEmail');
-  if(editContactEmailEl){editContactEmailEl.textContent=newEmail;}
-  const contactCard=editContactEmailEl&&editContactEmailEl.closest('a');
-  if(contactCard){contactCard.href='mailto:'+newEmail;}
   document.getElementById('editPanel').classList.remove('open');
 });
 </script>
