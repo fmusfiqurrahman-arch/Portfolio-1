@@ -287,7 +287,7 @@
     runner.stateTimer = 0;
     runner.grounded = false;
     runner.currentLedge = null;
-    runner.grappleCooldown = 1.25;
+    runner.grappleCooldown = 2.2;
     runner.facing = Math.sign(goalX - runner.x) || runner.facing;
 
     runner.grapple.phase = 'throw';
@@ -1309,18 +1309,33 @@
             }
           }
 
-          /* 1. Need to climb high? Cast Ghost of Tsushima grappling rope! */
-          const needHighClimb = goalY < runner.y - 68;
-          const fallingBelowGoal = !runner.grounded && runner.vy > 85 && goalY < runner.y - 28;
-          if ((needHighClimb || fallingBelowGoal) && runner.grappleCooldown <= 0) {
-            startGrapple(goalX, goalY, ledges);
+          /* Check if there is a reachable stepping-stone ledge within normal jump height (22..96px above) */
+          let stepLedge = null;
+          if (goalY < runner.y - 22) {
+            let bestStepScore = Infinity;
+            for (let i = 0; i < ledges.length; i++) {
+              const l = ledges[i];
+              if (l.isFloor) continue;
+              const rise = runner.y - l.y;
+              if (rise < 22 || rise > 96) continue;
+              if (l.y < goalY - 24) continue;
+              const clampedX = Math.max(l.x1 + 8, Math.min(l.x2 - 8, runner.x + desiredDir * 48));
+              const hDist = Math.abs(clampedX - runner.x);
+              if (hDist > 145) continue;
+              const sc = hDist + Math.abs(l.y - goalY) * 0.5;
+              if (sc < bestStepScore) {
+                bestStepScore = sc;
+                stepLedge = { ledge: l, x: clampedX, hDist };
+              }
+            }
           }
 
-          /* 2. Grounded jump / drop-down / gap-leap decisions */
+          /* 1. Grounded traversal: Run -> Jump -> Stepping-stone jump -> Grapple ONLY if truly out of jump reach */
           if (runner.state === 'run' && runner.grounded && runner.currentLedge) {
             const ledge = runner.currentLedge;
             const nearRightEdge = desiredDir > 0 && runner.x >= ledge.x2 - 12;
             const nearLeftEdge = desiredDir < 0 && runner.x <= ledge.x1 + 12;
+            const riseToGoal = runner.y - goalY;
 
             if (goalY > runner.y + 40 && !ledge.isFloor) {
               /* Cursor is on a lower line/text: drop down cleanly */
@@ -1329,20 +1344,38 @@
               runner.currentLedge = null;
               runner.vy = 55;
             } else if ((nearRightEdge || nearLeftEdge) && Math.abs(dx) > 22 && runner.jumpCooldown <= 0) {
-              /* Approaching end of a text line / card / background line: leap across the gap! */
+              /* Approaching end of a text line / card / background line: leap across the gap on his own */
               runner.grounded = false;
               runner.currentLedge = null;
-              runner.vy = goalY < runner.y - 10 ? -345 : -275;
-              runner.vx = desiredDir * Math.max(150, Math.abs(runner.vx));
+              runner.vy = riseToGoal > 12 ? -365 : -280;
+              runner.vx = desiredDir * Math.max(155, Math.abs(runner.vx));
               runner.jumpCooldown = 0.45;
               spawnDust(runner.x, runner.y, -desiredDir * 22, 0, 4);
-            } else if (goalY < runner.y - 22 && runner.jumpCooldown <= 0 && Math.abs(dx) < 120) {
-              /* Hop up onto a nearby higher text/line ledge */
+            } else if (riseToGoal >= 22 && riseToGoal <= 96 && Math.abs(dx) < 155 && runner.jumpCooldown <= 0) {
+              /* Target is within normal jump reach: jump up without using the rope! */
               runner.grounded = false;
               runner.currentLedge = null;
-              runner.vy = -340;
+              runner.vy = -375;
+              runner.vx = desiredDir * Math.min(MAX_RUN_SPEED, Math.max(90, Math.abs(dx) * 1.4));
               runner.jumpCooldown = 0.55;
               spawnDust(runner.x, runner.y, 0, 0, 4);
+            } else if (stepLedge && stepLedge.hDist < 120 && runner.jumpCooldown <= 0) {
+              /* Climb naturally by jumping onto a reachable intermediate text/card/line ledge */
+              const stepDir = Math.sign(stepLedge.x - runner.x) || desiredDir;
+              runner.grounded = false;
+              runner.currentLedge = null;
+              runner.vy = -375;
+              runner.vx = stepDir * Math.min(MAX_RUN_SPEED, Math.max(85, stepLedge.hDist * 1.35));
+              runner.jumpCooldown = 0.55;
+              spawnDust(runner.x, runner.y, 0, 0, 4);
+            } else if (riseToGoal > 105 && !stepLedge && Math.abs(dx) < 280 && runner.grappleCooldown <= 0) {
+              /* Truly too high to jump with no reachable stepping stone: NOW use the grappling rope! */
+              startGrapple(goalX, goalY, ledges);
+            }
+          } else if (runner.state === 'run' && !runner.grounded) {
+            /* Mid-air rescue grapple ONLY if falling far below an unreachable high target */
+            if (runner.vy > 190 && goalY < runner.y - 115 && runner.grappleCooldown <= 0) {
+              startGrapple(goalX, goalY, ledges);
             }
           }
         }
