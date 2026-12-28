@@ -55,8 +55,9 @@
   /* ─── Solid Platform Collection (DOM Texts/Cards + Background Signal Lines) ─── */
   const DOM_SELECTOR = [
     'h1', 'h2', 'h3', 'p', 'a.btn-primary', 'a.btn-outline', 'a.btn-nav', 'button.btn-primary',
-    '.svc-card', '.case-item', '.snapshot-card', '.process-step', '.contact-card',
-    '.contact-form-box', '.hero-portrait-card', '.cert-card', '.skill-group',
+    '.hero-role', '.hero-meta-item', '.hero-portrait-card', '.hero-portrait-footer',
+    '.section-eyebrow', '.svc-card', '.case-item', '.snapshot-card', '.process-step',
+    '.contact-card', '.contact-form-box', '.cert-card', '.skill-group',
     '.principle-card', '.tag', '.case-tag', '.fact-item', '.tl-item', 'nav', 'footer'
   ].join(',');
 
@@ -147,6 +148,15 @@
     emoteTimer: 0,
     caughtMouseX: 0,
     caughtMouseY: 0,
+    /* Anti-loop & adaptive route planning */
+    bestDist: Infinity,
+    bestY: Infinity,
+    stuckTimer: 0,
+    stuckCount: 0,
+    detour: null,       /* { x, y, timer } — alternate longer staircase route */
+    detourSide: 1,
+    lastGoalMouseX: 0,
+    lastGoalMouseY: 0,
     cloak: [],
     grapple: {
       phase: 'none', /* throw | swing | climb | cling */
@@ -227,6 +237,36 @@
 
   window.addEventListener('resize', resize);
   resize();
+
+  /* Find an alternate stepping-stone ledge (longer staircase route left or right) when direct path fails */
+  function findDetourLedge(ledges, goalX, goalY, preferSide) {
+    let best = null;
+    let bestScore = Infinity;
+    for (let i = 0; i < ledges.length; i++) {
+      const l = ledges[i];
+      if (l.isFloor) continue;
+      const rise = runner.y - l.y;
+      /* Reachable by a jump (20..100px) OR a clean grapple swing (100..210px) */
+      if (rise < 20 || rise > 210) continue;
+      if (l.y < goalY - 40) continue;
+
+      const midX = (l.x1 + l.x2) * 0.5;
+      const targetX = Math.max(l.x1 + 10, Math.min(l.x2 - 10, goalX));
+      const side = Math.sign(targetX - runner.x) || 1;
+      const hDist = Math.abs(targetX - runner.x);
+      if (hDist > 420) continue;
+
+      /* Prefer jumpable stepping stones and the requested alternate side */
+      const sidePenalty = (preferSide && side !== preferSide) ? 160 : 0;
+      const climbPenalty = rise > 96 ? 70 : 0;
+      const score = hDist * 0.7 + Math.abs(l.y - goalY) * 0.6 + sidePenalty + climbPenalty;
+      if (score < bestScore) {
+        bestScore = score;
+        best = { x: targetX, y: l.y, ledge: l, midX };
+      }
+    }
+    return best;
+  }
 
   /* ─── Ghost of Tsushima Grappling Hook (Kaginawa) ─── */
   function pickGrappleAnchor(goalX, goalY, ledges) {
@@ -1136,12 +1176,36 @@
 
     /* Determine the solid surface stand-point right beside the cursor so he can physically touch it */
     const standPoint = findCursorStandPoint(ledges, mouse.x, mouse.y);
-    const goalX = Math.max(18, Math.min(width - 18, standPoint.x - runner.facing * 5));
-    const goalY = standPoint.y;
+    const finalGoalX = Math.max(18, Math.min(width - 18, standPoint.x - runner.facing * 5));
+    const finalGoalY = standPoint.y;
+
+    /* Reset stuck/detour memory whenever the user moves the cursor meaningfully */
+    if (Math.hypot(mouse.x - runner.lastGoalMouseX, mouse.y - runner.lastGoalMouseY) > 26) {
+      runner.lastGoalMouseX = mouse.x;
+      runner.lastGoalMouseY = mouse.y;
+      runner.bestDist = Infinity;
+      runner.bestY = Infinity;
+      runner.stuckTimer = 0;
+      runner.stuckCount = 0;
+      runner.detour = null;
+    }
+
+    /* Update active detour waypoint if we're taking an alternate longer route */
+    if (runner.detour) {
+      runner.detour.timer -= dt;
+      const reachedDetour = runner.grounded && runner.y <= runner.detour.y + 10 && Math.abs(runner.x - runner.detour.x) < 42;
+      if (reachedDetour || runner.detour.timer <= 0) {
+        runner.detour = null;
+        runner.stuckTimer = 0;
+      }
+    }
+
+    const goalX = runner.detour ? runner.detour.x : finalGoalX;
+    const goalY = runner.detour ? runner.detour.y : finalGoalY;
     const dx = goalX - runner.x;
     const dy = goalY - runner.y;
     const dist = Math.hypot(dx, dy);
-    const distToCursor = Math.hypot(mouse.x - runner.x, mouse.y - (runner.y - 12));
+    const distToFinal = Math.hypot(finalGoalX - runner.x, finalGoalY - runner.y);
     const mouseStillTime = (now - mouse.lastMoveTime) * 0.001;
 
     if (mouse.seen) {
@@ -1215,13 +1279,13 @@
             spawnSparks(g.ax, g.ay, 6);
           }
         } else {
-          /* Ghost of Tsushima pendulum swing + upward reel */
-          const gravAng = -(9.5 / Math.max(60, g.len)) * Math.sin(g.angle);
-          const drive = g.targetDir * 3.1;
+          /* Ghost of Tsushima pendulum swing + strong upward reel so he reaches higher ledges */
+          const gravAng = -(9.5 / Math.max(52, g.len)) * Math.sin(g.angle);
+          const drive = g.targetDir * 3.4;
           g.angVel = (g.angVel + (gravAng + drive) * dt) * Math.pow(0.92, dt * 60);
           g.angle += g.angVel * dt;
-          /* Gently reel up so he gains real altitude */
-          g.len = Math.max(46, g.len - 88 * dt);
+          /* Reel up cleanly so he gains real altitude */
+          g.len = Math.max(36, g.len - 140 * dt);
 
           const prevX = runner.x, prevY = runner.y;
           runner.x = Math.max(14, Math.min(width - 14, g.ax + Math.sin(g.angle) * g.len));
@@ -1230,14 +1294,15 @@
           runner.vy = (runner.y - prevY) / Math.max(0.008, dt);
           if (Math.abs(runner.vx) > 8) runner.facing = Math.sign(runner.vx);
 
-          /* Release into upward-forward vault once swung past or near target height */
-          const swungPast = (g.targetDir > 0 && g.angle > 0.58) || (g.targetDir < 0 && g.angle < -0.58);
-          const reachedHeight = runner.y <= goalY + 12 && g.timer > 0.24;
-          if (swungPast || reachedHeight || g.timer > 0.72) {
+          /* Release into upward-forward vault aimed toward the target ledge */
+          const swungPast = (g.targetDir > 0 && g.angle > 0.52) || (g.targetDir < 0 && g.angle < -0.52);
+          const reachedHeight = runner.y <= goalY + 8 && g.timer > 0.20;
+          if (swungPast || reachedHeight || g.timer > 0.68) {
             runner.state = 'run';
             runner.stateTimer = 0;
-            runner.vx = Math.max(-MAX_RUN_SPEED * 1.1, Math.min(MAX_RUN_SPEED * 1.1, runner.vx * 0.75 + g.targetDir * 60));
-            runner.vy = Math.min(-210, runner.vy - 95);
+            const aimDir = Math.sign(goalX - runner.x) || g.targetDir;
+            runner.vx = aimDir * Math.max(150, Math.min(MAX_RUN_SPEED * 1.15, Math.abs(runner.vx) * 0.75 + 75));
+            runner.vy = Math.min(-265, runner.vy - 110);
             spawnDust(runner.x, runner.y, 0, 15, 3);
           }
         }
@@ -1262,10 +1327,60 @@
         }
       }
 
-      /* ─── Grounded & Airborne Platformer AI ─── */
+      /* ─── Grounded & Airborne Platformer AI (with Anti-Loop & Alternate-Route Planning) ─── */
       if (runner.state === 'run') {
+        /* Track real progress toward the cursor so he NEVER gets stuck in a failed loop */
+        const madeProgress =
+          (distToFinal < runner.bestDist - 26) ||
+          (runner.grounded && runner.y < runner.bestY - 18 && runner.y >= finalGoalY - 10);
+
+        if (madeProgress) {
+          runner.bestDist = Math.min(runner.bestDist, distToFinal);
+          if (runner.grounded) runner.bestY = Math.min(runner.bestY, runner.y);
+          runner.stuckTimer = 0;
+          if (distToFinal < 40) runner.stuckCount = 0;
+        } else if (distToFinal > 22) {
+          runner.stuckTimer += dt;
+        }
+
+        /* Escalate approach if current route isn't making progress after 1.4s */
+        if (runner.stuckTimer > 1.45 && runner.grounded) {
+          runner.stuckTimer = 0;
+          runner.stuckCount++;
+
+          if (runner.stuckCount <= 2) {
+            /* Approach 1 & 2: Try taking a longer staircase route on one side, then the opposite side */
+            runner.detourSide = runner.stuckCount === 1
+              ? (Math.sign(finalGoalX - runner.x) || 1)
+              : -runner.detourSide;
+            const alt = findDetourLedge(ledges, finalGoalX, finalGoalY, runner.detourSide);
+            if (alt) {
+              runner.detour = { x: alt.x, y: alt.y, timer: 2.4 };
+              setEmote('?', 0.35);
+            } else if (mouse.y < runner.y - 16) {
+              /* No staircase exists at all -> hook directly to the cursor and climb! */
+              startCursorClimb();
+            }
+          } else {
+            /* Approach 3+: Direct rescue — hook his rope straight onto the cursor and climb up! */
+            runner.detour = null;
+            if (mouse.y < runner.y - 14 && startCursorClimb()) {
+              runner.stuckCount = 0;
+            } else {
+              /* Cursor is at/below him on an unreachable side: settle calmly at the closest solid spot */
+              runner.vx = 0;
+              runner.vy = 0;
+              runner.caughtMouseX = mouse.x;
+              runner.caughtMouseY = mouse.y;
+              runner.state = 'pant';
+              runner.stateTimer = 0;
+              runner.stuckCount = 0;
+            }
+          }
+        }
+
         /* Reached the closest solid ledge under/beside the cursor */
-        if (runner.grounded && dist <= 14 && mouseStillTime > 0.14) {
+        if (runner.state === 'run' && runner.grounded && distToFinal <= 16 && mouseStillTime > 0.14) {
           const cursorGap = Math.hypot((mouse.x + 4) - runner.x, (mouse.y + 8) - (runner.y - 12));
           if (cursorGap > 36 && mouse.y < runner.y - 14) {
             /* No solid base near the cursor — hook the rope directly to the cursor and climb up! */
@@ -1281,6 +1396,9 @@
             /* Solid ledge is right beside the cursor — close right up to touch it! */
             runner.vx = 0;
             runner.vy = 0;
+            runner.detour = null;
+            runner.stuckCount = 0;
+            runner.stuckTimer = 0;
             if (runner.currentLedge) {
               const touchX = mouse.x - runner.facing * 5;
               runner.x = Math.max(runner.currentLedge.x1 + 4, Math.min(runner.currentLedge.x2 - 4, touchX));
@@ -1292,7 +1410,7 @@
             runner.stateTimer = 0;
             spawnDust(runner.x, runner.y, runner.facing * 18, 0, 4);
           }
-        } else {
+        } else if (runner.state === 'run') {
           const desiredDir = Math.abs(dx) > 6 ? Math.sign(dx) : runner.facing;
           const urgency = Math.min(1, Math.abs(dx) / 140);
           const targetVx = Math.abs(dx) > 8 ? desiredDir * (125 + urgency * (MAX_RUN_SPEED - 125)) : 0;
@@ -1368,9 +1486,14 @@
               runner.vx = stepDir * Math.min(MAX_RUN_SPEED, Math.max(85, stepLedge.hDist * 1.35));
               runner.jumpCooldown = 0.55;
               spawnDust(runner.x, runner.y, 0, 0, 4);
-            } else if (riseToGoal > 105 && !stepLedge && Math.abs(dx) < 280 && runner.grappleCooldown <= 0) {
-              /* Truly too high to jump with no reachable stepping stone: NOW use the grappling rope! */
-              startGrapple(goalX, goalY, ledges);
+            } else if (riseToGoal > 105 && !stepLedge && Math.abs(dx) < 300 && runner.grappleCooldown <= 0) {
+              /* Truly too high to jump with no reachable stepping stone:
+               * If grappling onto a background node failed before, hook straight to the cursor & climb! */
+              if (runner.stuckCount >= 2 && mouse.y < runner.y - 16) {
+                startCursorClimb();
+              } else {
+                startGrapple(goalX, goalY, ledges);
+              }
             }
           } else if (runner.state === 'run' && !runner.grounded) {
             /* Mid-air rescue grapple ONLY if falling far below an unreachable high target */
