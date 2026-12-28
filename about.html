@@ -15,9 +15,11 @@
 <style>
 /* ─── Tokens ─── */
 :root {
-  --bg:            #0A0C10;
+  --bg:            #090B10;
   --bg2:           #101319;
   --bg3:           #161B23;
+  --surface-glass: rgba(16, 19, 25, 0.78);
+  --section-tint:  rgba(14, 17, 23, 0.46);
   --accent:        #7AA2D4;
   --accent-hover:  #96B8E2;
   --accent-soft:   rgba(122, 162, 212, 0.11);
@@ -131,6 +133,44 @@ nav.scrolled {
   margin-bottom: 36px;
 }
 
+/* ─── Architectural Signal Graph Background ─── */
+.bg-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--bg);
+}
+.bg-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(128deg, transparent 38%, rgba(122, 162, 212, 0.05) 72%, rgba(122, 162, 212, 0.012) 100%),
+    radial-gradient(55% 45% at 85% 15%, rgba(122, 162, 212, 0.075), transparent 70%),
+    radial-gradient(50% 45% at 12% 88%, rgba(122, 162, 212, 0.04), transparent 72%);
+}
+#bgCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#runnerCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 900;
+  pointer-events: none;
+  display: block;
+}
+main, footer {
+  position: relative;
+  z-index: 1;
+}
+
 /* ─── Page Hero ─── */
 .page-hero {
   padding: 140px 0 76px;
@@ -174,7 +214,7 @@ nav.scrolled {
 /* ─── Quick Facts Strip ─── */
 .facts-strip {
   padding: 36px 0;
-  background: var(--bg2);
+  background: var(--section-tint);
   border-bottom: 1px solid var(--border);
 }
 .facts-grid {
@@ -208,7 +248,7 @@ nav.scrolled {
   padding: 80px 0;
   border-bottom: 1px solid var(--border);
 }
-.about-block.alt { background: var(--bg2); }
+.about-block.alt { background: var(--section-tint); }
 .about-block:last-of-type { border-bottom: none; }
 
 /* ─── Timeline ─── */
@@ -312,7 +352,9 @@ nav.scrolled {
   gap: 18px;
 }
 .cert-card {
-  background: var(--bg2);
+  background: var(--surface-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
   padding: 24px;
@@ -366,7 +408,9 @@ nav.scrolled {
   gap: 24px;
 }
 .skill-group {
-  background: var(--bg);
+  background: var(--surface-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
   padding: 24px 22px;
@@ -408,7 +452,9 @@ nav.scrolled {
   gap: 20px;
 }
 .principle-card {
-  background: var(--bg2);
+  background: var(--surface-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
   padding: 28px 24px;
@@ -438,7 +484,9 @@ nav.scrolled {
 footer {
   padding: 28px 0;
   border-top: 1px solid var(--border);
-  background: var(--bg);
+  background: rgba(9, 11, 16, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 .footer-inner {
   display: flex;
@@ -487,6 +535,12 @@ footer {
 </style>
 </head>
 <body>
+
+<div class="bg-stage" aria-hidden="true">
+  <div class="bg-glow"></div>
+  <canvas id="bgCanvas"></canvas>
+</div>
+<canvas id="runnerCanvas" aria-hidden="true"></canvas>
 
 <header>
   <nav id="navbar" aria-label="Profile navigation">
@@ -865,6 +919,314 @@ document.querySelectorAll('.reveal').forEach((el) => {
     revealObserver.observe(el);
   }
 });
+
+/* Directed Agent Signal Graph Background */
+(function initSignalGraph() {
+  const canvas = document.getElementById('bgCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const GRID = 64;
+  let width = 0, height = 0, dpr = 1;
+  let routes = [], nodes = [], pulses = [], ripples = [];
+  const cursor = { x: -9999, y: -9999, sx: -9999, sy: -9999, active: false };
+
+  window.addEventListener('pointermove', (e) => {
+    cursor.x = e.clientX;
+    cursor.y = e.clientY;
+    cursor.active = true;
+  }, { passive: true });
+  window.addEventListener('pointerleave', () => { cursor.active = false; });
+
+  function buildTopology() {
+    const cols = Math.ceil(width / GRID) + 2;
+    const rows = Math.ceil(height / GRID) + 4;
+    const routeCount = width < 768 ? 5 : 9;
+    const nodeMap = new Map();
+    routes = [];
+    pulses = [];
+    ripples = [];
+
+    function addNode(gx, gy) {
+      const key = `${gx},${gy}`;
+      if (!nodeMap.has(key)) nodeMap.set(key, { gx, gy, x: gx * GRID, y: gy * GRID });
+    }
+
+    for (let r = 0; r < routeCount; r++) {
+      let gx = Math.floor(Math.random() * cols);
+      let gy = Math.floor(Math.random() * rows);
+      const pts = [{ x: gx * GRID, y: gy * GRID }];
+      addNode(gx, gy);
+
+      const segs = 3 + Math.floor(Math.random() * 3);
+      let horiz = r % 2 === 0;
+      for (let s = 0; s < segs; s++) {
+        const step = (2 + Math.floor(Math.random() * 4)) * (Math.random() > 0.5 ? 1 : -1);
+        if (horiz) gx = Math.max(0, Math.min(cols - 1, gx + step));
+        else gy = Math.max(0, Math.min(rows - 1, gy + step));
+        const prev = pts[pts.length - 1];
+        const nx = gx * GRID, ny = gy * GRID;
+        if (nx !== prev.x || ny !== prev.y) {
+          pts.push({ x: nx, y: ny });
+          addNode(gx, gy);
+        }
+        horiz = !horiz;
+      }
+
+      if (pts.length >= 2) {
+        const lengths = [];
+        let total = 0;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const d = Math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].y - pts[i].y);
+          lengths.push(d);
+          total += d;
+        }
+        if (total > GRID) routes.push({ pts, lengths, total });
+      }
+    }
+
+    nodes = Array.from(nodeMap.values());
+    const pulseCount = Math.min(routes.length, width < 768 ? 4 : 6);
+    for (let i = 0; i < pulseCount; i++) {
+      pulses.push({
+        routeIdx: i % routes.length,
+        dist: Math.random() * routes[i % routes.length].total,
+        speed: 40 + Math.random() * 28,
+        dir: Math.random() > 0.5 ? 1 : -1,
+        tail: 40 + Math.random() * 22,
+        lastVertex: -1
+      });
+    }
+  }
+
+  function pointAlongRoute(route, dist) {
+    let acc = 0;
+    for (let i = 0; i < route.lengths.length; i++) {
+      const seg = route.lengths[i];
+      if (dist <= acc + seg || i === route.lengths.length - 1) {
+        const t = seg > 0 ? Math.max(0, Math.min(1, (dist - acc) / seg)) : 0;
+        const a = route.pts[i], b = route.pts[i + 1];
+        return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, segIdx: i };
+      }
+      acc += seg;
+    }
+    return { x: route.pts[0].x, y: route.pts[0].y, segIdx: 0 };
+  }
+
+  function resize() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    buildTopology();
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  let rafId = null;
+  let lastTime = performance.now();
+
+  function render(now) {
+    const dt = Math.min(0.05, (now - lastTime) * 0.001);
+    lastTime = now;
+
+    if (cursor.active) {
+      if (cursor.sx < -5000) { cursor.sx = cursor.x; cursor.sy = cursor.y; }
+      cursor.sx += (cursor.x - cursor.sx) * 0.14;
+      cursor.sy += (cursor.y - cursor.sy) * 0.14;
+    }
+
+    const maxScroll = Math.max(1, document.body.scrollHeight - height);
+    const scrollProg = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    const scrollShift = (window.scrollY * 0.16) % GRID;
+    const parallaxY = -scrollProg * (GRID * 2);
+
+    ctx.clearRect(0, 0, width, height);
+
+    if (cursor.active) {
+      const grad = ctx.createRadialGradient(cursor.sx, cursor.sy, 0, cursor.sx, cursor.sy, 210);
+      grad.addColorStop(0, 'rgba(122, 162, 212, 0.075)');
+      grad.addColorStop(0.55, 'rgba(122, 162, 212, 0.02)');
+      grad.addColorStop(1, 'transparent');
+      ctx.fillStyle = grad;
+      ctx.fillRect(cursor.sx - 210, cursor.sy - 210, 420, 420);
+    }
+
+    const cols = Math.ceil(width / GRID) + 1;
+    const rows = Math.ceil(height / GRID) + 2;
+    for (let c = 0; c <= cols; c++) {
+      const x = c * GRID;
+      for (let r = -1; r <= rows; r++) {
+        const y = r * GRID - scrollShift;
+        const dist = cursor.active ? Math.hypot(x - cursor.sx, y - cursor.sy) : 999;
+        const boost = dist < 200 ? (1 - dist / 200) : 0;
+        const isMajor = (c % 3 === 0) && (((r + 300) % 3) === 0);
+
+        if (isMajor) {
+          ctx.strokeStyle = `rgba(122, 162, 212, ${(0.08 + boost * 0.25).toFixed(3)})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(x - 3.5, y);
+          ctx.lineTo(x + 3.5, y);
+          ctx.moveTo(x, y - 3.5);
+          ctx.lineTo(x, y + 3.5);
+          ctx.stroke();
+        } else {
+          const alpha = 0.05 + boost * 0.2;
+          ctx.fillStyle = boost > 0.2
+            ? `rgba(122, 162, 212, ${alpha.toFixed(3)})`
+            : `rgba(226, 234, 245, ${alpha.toFixed(3)})`;
+          ctx.fillRect(x - 0.75, y - 0.75, 1.5, 1.5);
+        }
+      }
+    }
+
+    const liveLedges = [];
+    ctx.lineWidth = 1;
+    for (const route of routes) {
+      ctx.beginPath();
+      for (let i = 0; i < route.pts.length; i++) {
+        const px = route.pts[i].x;
+        const py = route.pts[i].y + parallaxY;
+        if (i === 0) ctx.moveTo(px, py);
+        else {
+          ctx.lineTo(px, py);
+          const prev = route.pts[i - 1];
+          const prevY = prev.y + parallaxY;
+          if (Math.abs(py - prevY) < 1) {
+            liveLedges.push({ x1: Math.min(prev.x, px), x2: Math.max(prev.x, px), y: py });
+          }
+        }
+      }
+      ctx.strokeStyle = 'rgba(122, 162, 212, 0.085)';
+      ctx.stroke();
+    }
+    window.__SIGNAL_LEDGES__ = liveLedges;
+
+    const nearNodes = [];
+    const liveNodes = [];
+    for (const n of nodes) {
+      const ny = n.y + parallaxY;
+      if (ny < -40 || ny > height + 40) continue;
+      liveNodes.push({ x: n.x, y: ny });
+      const dist = cursor.active ? Math.hypot(n.x - cursor.sx, ny - cursor.sy) : 999;
+      const boost = dist < 180 ? (1 - dist / 180) : 0;
+      if (boost > 0) nearNodes.push({ x: n.x, y: ny, dist, boost });
+
+      ctx.beginPath();
+      ctx.arc(n.x, ny, 2.2 + boost, 0, Math.PI * 2);
+      ctx.fillStyle = '#090B10';
+      ctx.fill();
+      ctx.strokeStyle = `rgba(122, 162, 212, ${(0.16 + boost * 0.42).toFixed(3)})`;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+    window.__SIGNAL_NODES__ = liveNodes;
+
+    if (cursor.active && nearNodes.length > 0) {
+      nearNodes.sort((a, b) => a.dist - b.dist);
+      ctx.save();
+      ctx.setLineDash([3, 4]);
+      for (let i = 0; i < Math.min(3, nearNodes.length); i++) {
+        const n = nearNodes[i];
+        ctx.beginPath();
+        ctx.moveTo(cursor.sx, cursor.sy);
+        ctx.lineTo(n.x, n.y);
+        ctx.strokeStyle = `rgba(122, 162, 212, ${(n.boost * 0.22).toFixed(3)})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    for (const p of pulses) {
+      const route = routes[p.routeIdx];
+      if (!route) continue;
+      if (!reducedMotion) {
+        p.dist += p.speed * p.dir * dt;
+        if (p.dist > route.total || p.dist < 0) {
+          const endPt = p.dist > route.total ? route.pts[route.pts.length - 1] : route.pts[0];
+          ripples.push({ x: endPt.x, y: endPt.y, r: 3, maxR: 16, alpha: 0.32 });
+          p.routeIdx = (p.routeIdx + 1) % routes.length;
+          const nextRoute = routes[p.routeIdx];
+          p.dir = Math.random() > 0.5 ? 1 : -1;
+          p.dist = p.dir === 1 ? 0 : nextRoute.total;
+          p.lastVertex = -1;
+          continue;
+        }
+      }
+
+      const head = pointAlongRoute(route, p.dist);
+      if (head.segIdx !== p.lastVertex && p.lastVertex !== -1 && !reducedMotion) {
+        const turnPt = route.pts[p.dir === 1 ? head.segIdx : head.segIdx + 1];
+        if (turnPt) ripples.push({ x: turnPt.x, y: turnPt.y, r: 2.5, maxR: 12, alpha: 0.25 });
+      }
+      p.lastVertex = head.segIdx;
+
+      const tailDist = Math.max(0, Math.min(route.total, p.dist - p.dir * p.tail));
+      const tail = pointAlongRoute(route, tailDist);
+      const hy = head.y + parallaxY;
+      const ty = tail.y + parallaxY;
+      if (hy < -80 || hy > height + 80) continue;
+
+      const grad = ctx.createLinearGradient(tail.x, ty, head.x, hy);
+      grad.addColorStop(0, 'rgba(122, 162, 212, 0)');
+      grad.addColorStop(1, 'rgba(150, 184, 226, 0.55)');
+
+      ctx.beginPath();
+      ctx.moveTo(tail.x, ty);
+      if (tail.segIdx !== head.segIdx) {
+        const corner = route.pts[p.dir === 1 ? head.segIdx : tail.segIdx];
+        if (corner) ctx.lineTo(corner.x, corner.y + parallaxY);
+      }
+      ctx.lineTo(head.x, hy);
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(head.x, hy, 1.8, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(220, 234, 250, 0.8)';
+      ctx.fill();
+    }
+
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const rp = ripples[i];
+      rp.r += 22 * dt;
+      rp.alpha -= 0.45 * dt;
+      if (rp.alpha <= 0 || rp.r >= rp.maxR) {
+        ripples.splice(i, 1);
+        continue;
+      }
+      ctx.beginPath();
+      ctx.arc(rp.x, rp.y + parallaxY, rp.r, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(122, 162, 212, ${rp.alpha.toFixed(3)})`;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    if (!reducedMotion && !document.hidden) {
+      rafId = requestAnimationFrame(render);
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !reducedMotion && !rafId) {
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(render);
+    } else if (document.hidden && rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  });
+
+  rafId = requestAnimationFrame(render);
+})();
 </script>
+<script src="soldier.js" defer></script>
 </body>
 </html>
