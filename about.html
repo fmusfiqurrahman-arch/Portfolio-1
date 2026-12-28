@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* ─── Tokens ─── */
+/* ─── Tokens (Matched to Home Page) ─── */
 :root {
   --bg:            #090B10;
   --bg2:           #101319;
@@ -28,13 +28,14 @@
   --dim:           #687182;
   --border:        rgba(226, 234, 245, 0.08);
   --border-accent: rgba(122, 162, 212, 0.30);
-  --r-sm:         6px;
-  --r-md:         12px;
-  --r-lg:         16px;
-  --serif:        'Cormorant Garamond', Georgia, serif;
-  --sans:         'DM Sans', system-ui, -apple-system, sans-serif;
-  --mono:         'DM Mono', ui-monospace, SFMono-Regular, monospace;
-  --ease:         0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --btn-text:      #0A0C10;
+  --r-sm:          6px;
+  --r-md:          12px;
+  --r-lg:          16px;
+  --serif:         'Cormorant Garamond', Georgia, serif;
+  --sans:          'DM Sans', system-ui, -apple-system, sans-serif;
+  --mono:          'DM Mono', ui-monospace, SFMono-Regular, monospace;
+  --ease:          0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* ─── Reset & Base ─── */
@@ -61,78 +62,6 @@ button { font-family: var(--sans); cursor: pointer; }
 .d2 { transition-delay: 0.14s; }
 .d3 { transition-delay: 0.21s; }
 
-/* ─── Navbar ─── */
-nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  padding: 20px 48px;
-  border-bottom: 1px solid transparent;
-  transition: background var(--ease), padding var(--ease), border-color var(--ease);
-}
-nav.scrolled {
-  background: rgba(10, 12, 16, 0.90);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom-color: var(--border);
-  padding: 14px 48px;
-}
-.nav-inner {
-  max-width: 1100px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-.nav-logo {
-  font-family: var(--serif);
-  font-size: 1.4rem;
-  font-weight: 600;
-  color: var(--accent);
-  letter-spacing: 0.04em;
-}
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.82rem;
-  color: var(--muted);
-  transition: color var(--ease);
-}
-.back-link svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; }
-.back-link:hover { color: var(--accent); }
-
-/* ─── Layout Helpers ─── */
-.container { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
-.section-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 14px;
-}
-.section-eyebrow::before { content: ''; width: 20px; height: 1px; background: var(--accent); }
-.block-title {
-  font-family: var(--serif);
-  font-size: clamp(1.9rem, 3.4vw, 2.7rem);
-  font-weight: 500;
-  line-height: 1.15;
-  color: var(--text);
-  margin-bottom: 36px;
-}
-
 /* ─── Architectural Signal Graph Background ─── */
 .bg-stage {
   position: fixed;
@@ -146,9 +75,9 @@ nav.scrolled {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(128deg, transparent 38%, rgba(122, 162, 212, 0.05) 72%, rgba(122, 162, 212, 0.012) 100%),
-    radial-gradient(55% 45% at 85% 15%, rgba(122, 162, 212, 0.075), transparent 70%),
-    radial-gradient(50% 45% at 12% 88%, rgba(122, 162, 212, 0.04), transparent 72%);
+    linear-gradient(128deg, transparent 38%, rgba(122, 162, 212, 0.055) 72%, rgba(122, 162, 212, 0.015) 100%),
+    radial-gradient(55% 45% at 85% 15%, rgba(122, 162, 212, 0.085), transparent 70%),
+    radial-gradient(50% 45% at 12% 88%, rgba(122, 162, 212, 0.045), transparent 72%);
 }
 #bgCanvas {
   position: absolute;
@@ -171,36 +100,139 @@ main, footer {
   z-index: 1;
 }
 
-/* ─── Page Hero ─── */
-.page-hero {
-  padding: 140px 0 76px;
-  border-bottom: 1px solid var(--border);
+/* ─── Navbar (Matched to Home Page) ─── */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 20px 48px;
+  border-bottom: 1px solid transparent;
+  transition: background var(--ease), padding var(--ease), border-color var(--ease);
 }
-.page-hero-inner {
-  max-width: 760px;
+nav.scrolled {
+  background: rgba(10, 12, 16, 0.90);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: var(--border);
+  padding: 14px 48px;
 }
-.page-hero-title {
-  font-family: var(--serif);
-  font-size: clamp(2.6rem, 5.2vw, 4.4rem);
-  font-weight: 500;
-  line-height: 1.06;
-  color: var(--text);
-  margin-bottom: 20px;
-}
-.page-hero-title .accent { color: var(--accent); }
-.page-hero-bio {
-  font-size: 1rem;
-  line-height: 1.8;
-  color: var(--muted);
-  margin-bottom: 14px;
-  max-width: 660px;
-}
-.tag-row {
+.nav-inner {
+  max-width: 1160px;
+  margin: 0 auto;
   display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-top: 24px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
 }
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.nav-link {
+  font-size: 0.82rem;
+  color: var(--muted);
+  position: relative;
+  transition: color var(--ease);
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width var(--ease);
+}
+.nav-link:hover, .nav-link.active { color: var(--text); }
+.nav-link:hover::after, .nav-link.active::after { width: 100%; }
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  transition: color var(--ease);
+}
+.back-link svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.back-link:hover { color: var(--accent); }
+.btn-nav {
+  padding: 8px 18px;
+  background: var(--accent);
+  color: var(--btn-text);
+  font-size: 0.78rem;
+  font-weight: 500;
+  border-radius: var(--r-sm);
+  transition: background var(--ease), transform var(--ease);
+}
+.btn-nav:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+.nav-mobile-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.nav-mobile-toggle span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--text);
+  transition: var(--ease);
+}
+.nav-links.open ~ .nav-mobile-toggle span:nth-child(1) { transform: rotate(45deg) translate(4.5px, 4.5px); }
+.nav-links.open ~ .nav-mobile-toggle span:nth-child(2) { opacity: 0; }
+.nav-links.open ~ .nav-mobile-toggle span:nth-child(3) { transform: rotate(-45deg) translate(4.5px, -4.5px); }
+
+/* ─── Layout Helpers ─── */
+.container { max-width: 1160px; margin: 0 auto; padding: 0 48px; }
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.section-eyebrow::before { content: ''; width: 20px; height: 1px; background: var(--accent); }
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 3.3vw, 2.7rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--text);
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+.section-sub {
+  font-size: 0.94rem;
+  color: var(--muted);
+  max-width: 560px;
+  line-height: 1.7;
+}
+.section-head { margin-bottom: 40px; }
+
+.tag-row { display: flex; flex-wrap: wrap; gap: 7px; }
 .tag {
   padding: 4px 10px;
   background: var(--accent-soft);
@@ -211,32 +243,211 @@ main, footer {
   color: var(--accent);
 }
 
-/* ─── Quick Facts Strip ─── */
-.facts-strip {
-  padding: 36px 0;
-  background: var(--section-tint);
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  background: var(--accent);
+  color: var(--btn-text);
+  font-size: 0.82rem;
+  font-weight: 500;
+  border-radius: var(--r-sm);
+  transition: background var(--ease), transform var(--ease);
+}
+.btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 500;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  transition: border-color var(--ease), background var(--ease), transform var(--ease);
+}
+.btn-outline:hover { border-color: var(--border-accent); background: var(--accent-soft); transform: translateY(-1px); }
+.btn-primary svg, .btn-outline svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+/* ─── Profile Hero (Top Portrait + Editorial Bio + Facts Grid) ─── */
+.profile-hero {
+  padding: 126px 0 80px;
   border-bottom: 1px solid var(--border);
 }
-.facts-grid {
+.profile-hero-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
+  grid-template-columns: 330px 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+/* Left Portrait Dossier Card */
+.hero-portrait-card {
+  width: 100%;
+  background: var(--surface-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.profile-pic-frame {
+  position: relative;
+  aspect-ratio: 4 / 4.5;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 68% 56% at 50% 42%, rgba(122, 162, 212, 0.18) 0%, rgba(122, 162, 212, 0.05) 44%, transparent 72%),
+    linear-gradient(180deg, #151A22 0%, #0E1218 100%);
+}
+.profile-pic-frame::before {
+  content: '';
+  position: absolute;
+  inset: 12px 12px 0;
+  border: 1px solid rgba(122, 162, 212, 0.18);
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.profile-pic-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #101319 0%, rgba(16, 19, 25, 0.65) 14%, transparent 34%);
+  pointer-events: none;
+  z-index: 3;
+}
+.profile-pic-frame img {
+  position: absolute;
+  left: 50%;
+  top: -55%;
+  width: 192%;
+  max-width: none;
+  height: auto;
+  transform: translateX(-49.6%);
+  z-index: 2;
+  filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+  user-select: none;
+}
+.portrait-meta {
+  padding: 18px 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.portrait-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.portrait-loc {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.portrait-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--text);
+}
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3FB950;
+}
+.portrait-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.portrait-social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+  transition: border-color var(--ease), color var(--ease), background var(--ease);
+}
+.portrait-social:hover {
+  border-color: var(--border-accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Right Bio & Quick Facts */
+.profile-intro { padding-top: 6px; }
+.profile-title {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 4.8vw, 4rem);
+  font-weight: 500;
+  line-height: 1.06;
+  color: var(--text);
+  margin-bottom: 10px;
+  letter-spacing: -0.015em;
+}
+.profile-title .accent { color: var(--accent); }
+.profile-role-line {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+.profile-bio {
+  font-size: 0.98rem;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-bottom: 14px;
+  max-width: 650px;
+}
+.profile-facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 26px;
 }
 .fact-item {
-  padding-right: 20px;
-  border-right: 1px solid var(--border);
+  background: var(--surface-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 14px 16px;
 }
-.fact-item:last-child { border-right: none; padding-right: 0; }
 .fact-lbl {
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--dim);
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 .fact-val {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 500;
   color: var(--text);
 }
@@ -245,96 +456,90 @@ main, footer {
 
 /* ─── Section Blocks ─── */
 .about-block {
-  padding: 80px 0;
+  padding: 84px 0;
   border-bottom: 1px solid var(--border);
 }
 .about-block.alt { background: var(--section-tint); }
 .about-block:last-of-type { border-bottom: none; }
 
-/* ─── Timeline ─── */
-.timeline {
+/* ─── Experience & Education Side-by-Side Dossier ─── */
+.dossier-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.95fr;
+  gap: 44px;
+  align-items: start;
+}
+.dossier-col-head { margin-bottom: 26px; }
+.dossier-col-title {
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 2.8vw, 2.3rem);
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.15;
+}
+.dossier-list {
   display: flex;
   flex-direction: column;
-  position: relative;
-}
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: 196px;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: var(--border);
+  gap: 16px;
 }
 .tl-item {
-  display: grid;
-  grid-template-columns: 180px 1fr;
-  gap: 36px;
-  padding: 30px 0;
-  position: relative;
+  background: var(--surface-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 24px 24px 22px;
+  transition: border-color var(--ease), transform var(--ease);
 }
-.tl-item:first-child { padding-top: 4px; }
-.tl-item:last-child { padding-bottom: 4px; }
-.tl-item:not(:last-child) { border-bottom: 1px solid var(--border); }
-.tl-left {
-  text-align: right;
-  padding-right: 34px;
-  position: relative;
+.tl-item:hover { border-color: var(--border-accent); transform: translateY(-2px); }
+.tl-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
 }
-.tl-left::after {
-  content: '';
-  position: absolute;
-  right: -21px;
-  top: 7px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--accent);
-  border: 2px solid var(--bg);
-}
-.about-block.alt .tl-left::after { border-color: var(--bg2); }
 .tl-period {
   font-family: var(--mono);
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   color: var(--accent);
-  display: block;
-  margin-bottom: 6px;
+  letter-spacing: 0.06em;
 }
 .tl-badge {
-  display: inline-block;
   padding: 2px 9px;
   background: var(--accent-soft);
   border: 1px solid var(--border-accent);
   border-radius: 4px;
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--accent);
 }
 .tl-title {
   font-family: var(--serif);
-  font-size: 1.4rem;
+  font-size: 1.38rem;
   font-weight: 500;
   color: var(--text);
-  margin-bottom: 4px;
   line-height: 1.25;
+  margin-bottom: 4px;
 }
 .tl-sub {
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   color: var(--accent);
   margin-bottom: 10px;
 }
 .tl-desc {
-  font-size: 0.88rem;
+  font-size: 0.87rem;
   color: var(--muted);
-  line-height: 1.75;
+  line-height: 1.72;
 }
 .tl-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 12px;
+  margin-top: 14px;
 }
 .tl-tag {
   padding: 3px 9px;
@@ -343,6 +548,55 @@ main, footer {
   font-family: var(--mono);
   font-size: 0.64rem;
   color: var(--muted);
+}
+
+/* ─── Technical Stack (2x2 Bento Matrix) ─── */
+.skills-bento {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+.skill-group {
+  background: var(--surface-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 26px 26px 24px;
+  transition: border-color var(--ease);
+}
+.skill-group:hover { border-color: var(--border-accent); }
+.skill-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.skill-group-title {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--text);
+}
+.skill-group-num {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--accent);
+}
+.skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.skill-pill {
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  font-size: 0.82rem;
+  color: var(--text);
 }
 
 /* ─── Certifications Grid ─── */
@@ -382,7 +636,7 @@ main, footer {
   font-weight: 500;
   color: var(--text);
   line-height: 1.45;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   flex: 1;
 }
 .cert-meta {
@@ -401,55 +655,17 @@ main, footer {
   color: var(--dim);
 }
 
-/* ─── Skills Matrix ─── */
-.skills-matrix {
+/* ─── Principles & Interests Split ─── */
+.closing-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 40px;
+  align-items: start;
 }
-.skill-group {
-  background: var(--surface-glass);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--border);
-  border-radius: var(--r-md);
-  padding: 24px 22px;
-}
-.skill-group-title {
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 16px;
-}
-.skill-list {
-  list-style: none;
+.principles-stack {
   display: flex;
   flex-direction: column;
-  gap: 11px;
-}
-.skill-list li {
-  font-size: 0.88rem;
-  color: var(--text);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.skill-list li::before {
-  content: '';
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--accent);
-  flex-shrink: 0;
-}
-
-/* ─── Engineering Principles ─── */
-.principles-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: 14px;
 }
 .principle-card {
   background: var(--surface-glass);
@@ -457,27 +673,61 @@ main, footer {
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
-  padding: 28px 24px;
+  padding: 22px 24px;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 16px;
+  align-items: start;
   transition: border-color var(--ease);
 }
 .principle-card:hover { border-color: var(--border-accent); }
 .principle-num {
   font-family: var(--mono);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   color: var(--accent);
-  margin-bottom: 12px;
+  padding-top: 4px;
 }
 .principle-title {
   font-family: var(--serif);
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   font-weight: 500;
   color: var(--text);
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 .principle-desc {
   font-size: 0.86rem;
   color: var(--muted);
-  line-height: 1.75;
+  line-height: 1.7;
+}
+
+.interests-panel {
+  background: var(--surface-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.interests-panel-title {
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: var(--text);
+}
+.interests-panel-copy {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.interests-cta {
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 /* ─── Footer ─── */
@@ -499,7 +749,7 @@ footer {
 .footer-links {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 22px;
   flex-wrap: wrap;
 }
 .footer-links a {
@@ -514,23 +764,34 @@ footer {
   nav { padding: 16px 24px; }
   nav.scrolled { padding: 12px 24px; }
   .container { padding: 0 24px; }
-  .page-hero { padding: 112px 0 56px; }
-  .facts-grid { grid-template-columns: repeat(2, 1fr); }
-  .fact-item { border-right: none; padding-right: 0; }
-  .about-block { padding: 60px 0; }
-  .timeline::before { display: none; }
-  .tl-item { grid-template-columns: 1fr; gap: 10px; }
-  .tl-left { text-align: left; padding-right: 0; }
-  .tl-left::after { display: none; }
+  .profile-hero { padding: 108px 0 60px; }
+  .profile-hero-grid { grid-template-columns: 1fr; gap: 36px; }
+  .hero-portrait-card { max-width: 340px; }
+  .about-block { padding: 64px 0; }
+  .dossier-grid { grid-template-columns: 1fr; gap: 40px; }
+  .skills-bento { grid-template-columns: 1fr; }
   .cert-grid { grid-template-columns: repeat(2, 1fr); }
-  .skills-matrix { grid-template-columns: repeat(2, 1fr); }
-  .principles-grid { grid-template-columns: 1fr; }
+  .closing-grid { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 580px) {
-  .facts-grid { grid-template-columns: 1fr; gap: 16px; }
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    align-items: center;
+    justify-content: center;
+    gap: 26px;
+    z-index: 999;
+  }
+  .nav-links.open .nav-link { font-size: 1.05rem; }
+  .nav-mobile-toggle { display: flex; position: relative; z-index: 1001; }
+  .profile-facts { grid-template-columns: 1fr; }
   .cert-grid { grid-template-columns: 1fr; }
-  .skills-matrix { grid-template-columns: 1fr; }
+  .principle-card { grid-template-columns: 1fr; gap: 8px; }
 }
 </style>
 </head>
@@ -546,34 +807,63 @@ footer {
   <nav id="navbar" aria-label="Profile navigation">
     <div class="nav-inner">
       <a href="index.html" class="nav-logo">MRF</a>
-      <div class="nav-right">
-        <a href="index.html" class="back-link">
-          <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-          Back to Home
-        </a>
-        <a href="index.html#contact" class="back-link">Contact</a>
+      <div class="nav-links" id="navLinks">
+        <a href="#overview" class="nav-link active">Overview</a>
+        <a href="#dossier" class="nav-link">Experience &amp; Education</a>
+        <a href="#skills" class="nav-link">Stack</a>
+        <a href="#certifications" class="nav-link">Credentials</a>
+        <a href="#principles" class="nav-link">Principles</a>
+        <div class="nav-actions">
+          <a href="index.html" class="back-link">
+            <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            Home
+          </a>
+          <a href="index.html#contact" class="btn-nav">Get in Touch</a>
+        </div>
       </div>
+      <button type="button" class="nav-mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </nav>
 </header>
 
 <main>
-  <!-- ─── PAGE HERO ─── -->
-  <section class="page-hero">
+  <!-- ─── PROFILE HERO (Portrait Above + Editorial Bio & Key Facts) ─── -->
+  <section class="profile-hero" id="overview">
     <div class="container">
-      <div class="page-hero-inner">
-        <div class="reveal">
+      <div class="profile-hero-grid">
+        <!-- Portrait Card: swap src="image/backgroundless.png" whenever you upload a new photo -->
+        <aside class="hero-portrait-card reveal">
+          <div class="profile-pic-frame">
+            <img src="image/backgroundless.png" alt="Portrait of Musfiqur Rahman Fahim">
+          </div>
+          <div class="portrait-meta">
+            <div class="portrait-status-row">
+              <span class="portrait-loc">Dhaka, Bangladesh</span>
+              <span class="portrait-status"><span class="status-dot"></span>Open to projects</span>
+            </div>
+            <div class="portrait-links">
+              <a href="https://github.com/fmusfiqurrahman-arch" target="_blank" rel="noopener noreferrer" class="portrait-social">GitHub ↗</a>
+              <a href="https://www.linkedin.com/in/musfiqur-rahman-fahim-32826144a/" target="_blank" rel="noopener noreferrer" class="portrait-social">LinkedIn ↗</a>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Editorial Intro -->
+        <div class="profile-intro reveal d1">
           <div class="section-eyebrow">About Me</div>
-          <h1 class="page-hero-title">
-            Musfiqur Rahman <span class="accent">Fahim</span>
-          </h1>
-          <p class="page-hero-bio">
+          <h1 class="profile-title">Musfiqur Rahman <span class="accent">Fahim</span></h1>
+          <div class="profile-role-line">AI Developer · AI Agent Builder · Software Engineering</div>
+
+          <p class="profile-bio">
             Final-semester Software Engineering student at Daffodil International University (expected 2027) in Dhaka, Bangladesh, focused on Artificial Intelligence, AI agent development, and workflow automation.
           </p>
-          <p class="page-hero-bio">
+          <p class="profile-bio">
             Hands-on experience building AI agents and practical n8n automations using Python, LangChain, LangGraph, RAG, Model Context Protocol (MCP), REST APIs, and web technologies.
           </p>
-          <div class="tag-row">
+
+          <div class="tag-row" style="margin-top: 20px;">
             <span class="tag">Python</span>
             <span class="tag">JavaScript</span>
             <span class="tag">C / C++</span>
@@ -584,145 +874,212 @@ footer {
             <span class="tag">REST APIs &amp; Webhooks</span>
             <span class="tag">Git &amp; Figma</span>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ─── QUICK FACTS ─── -->
-  <div class="facts-strip">
-    <div class="container">
-      <div class="facts-grid">
-        <div class="fact-item reveal">
-          <div class="fact-lbl">Location</div>
-          <div class="fact-val">Dhaka, Bangladesh</div>
-        </div>
-        <div class="fact-item reveal d1">
-          <div class="fact-lbl">Education</div>
-          <div class="fact-val">B.Sc. Software Eng., DIU (2027)</div>
-        </div>
-        <div class="fact-item reveal d2">
-          <div class="fact-lbl">Languages</div>
-          <div class="fact-val">Bangla (Native) · English</div>
-        </div>
-        <div class="fact-item reveal d3">
-          <div class="fact-lbl">GitHub</div>
-          <div class="fact-val"><a href="https://github.com/fmusfiqurrahman-arch" target="_blank" rel="noopener noreferrer">fmusfiqurrahman-arch</a></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ─── EDUCATION ─── -->
-  <section class="about-block" id="education">
-    <div class="container">
-      <div class="section-eyebrow reveal">Education</div>
-      <h2 class="block-title reveal d1">Academic Background</h2>
-      <div class="timeline">
-        <div class="tl-item reveal">
-          <div class="tl-left">
-            <span class="tl-period">Expected 2027</span>
-            <span class="tl-badge">Final Semester</span>
-          </div>
-          <div>
-            <h3 class="tl-title">Bachelor of Science in Software Engineering</h3>
-            <div class="tl-sub">Daffodil International University, Dhaka, Bangladesh</div>
-            <p class="tl-desc">Relevant areas of study include software engineering, programming, web development, and computer science, with a current focus on artificial intelligence, AI agent development, and practical software systems.</p>
-            <div class="tl-tags">
-              <span class="tl-tag">Software Engineering</span>
-              <span class="tl-tag">Artificial Intelligence</span>
-              <span class="tl-tag">Data Structures &amp; Algorithms</span>
-              <span class="tl-tag">Web Development</span>
-              <span class="tl-tag">Cybersecurity</span>
+          <div class="profile-facts">
+            <div class="fact-item">
+              <div class="fact-lbl">Education</div>
+              <div class="fact-val">B.Sc. Software Eng., DIU (Expected 2027)</div>
             </div>
-          </div>
-        </div>
-
-        <div class="tl-item reveal d1">
-          <div class="tl-left">
-            <span class="tl-period">2021</span>
-            <span class="tl-badge">Completed</span>
-          </div>
-          <div>
-            <h3 class="tl-title">Higher Secondary Certificate (HSC)</h3>
-            <div class="tl-sub">Dhaka City College, Dhaka, Bangladesh</div>
-            <p class="tl-desc">Science stream (Mathematics, Physics, Chemistry). GPA: 5.00 / 5.00.</p>
-          </div>
-        </div>
-
-        <div class="tl-item reveal d2">
-          <div class="tl-left">
-            <span class="tl-period">2019</span>
-            <span class="tl-badge">Completed</span>
-          </div>
-          <div>
-            <h3 class="tl-title">Secondary School Certificate (SSC)</h3>
-            <div class="tl-sub">Shahapur D. A. High School, Naogaon, Bangladesh</div>
-            <p class="tl-desc">Science stream. GPA: 5.00 / 5.00.</p>
+            <div class="fact-item">
+              <div class="fact-lbl">Languages</div>
+              <div class="fact-val">Bangla (Native) · English (Professional)</div>
+            </div>
+            <div class="fact-item">
+              <div class="fact-lbl">Automation Builds</div>
+              <div class="fact-val">8–10 n8n Workflows · 2 AI Agent Projects</div>
+            </div>
+            <div class="fact-item">
+              <div class="fact-lbl">Email</div>
+              <div class="fact-val"><a href="mailto:musfiqurrahmanfahim@gmail.com">musfiqurrahmanfahim@gmail.com</a></div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ─── EXPERIENCE ─── -->
-  <section class="about-block alt" id="experience">
+  <!-- ─── EXPERIENCE & EDUCATION (2-Column Editorial Dossier) ─── -->
+  <section class="about-block alt" id="dossier">
     <div class="container">
-      <div class="section-eyebrow reveal">Practical Experience</div>
-      <h2 class="block-title reveal d1">Projects, Automation &amp; Teaching</h2>
-      <div class="timeline">
-        <div class="tl-item reveal">
-          <div class="tl-left">
-            <span class="tl-period">Ongoing</span>
-            <span class="tl-badge">Active</span>
+      <div class="dossier-grid">
+        <!-- Practical Experience -->
+        <div>
+          <div class="dossier-col-head reveal">
+            <div class="section-eyebrow">Practical Experience</div>
+            <h2 class="dossier-col-title">Projects, Automation &amp; Teaching</h2>
           </div>
-          <div>
-            <h3 class="tl-title">AI Agent Development &amp; LangChain Academy</h3>
-            <div class="tl-sub">Independent Projects · Python, LangChain &amp; LangGraph</div>
-            <p class="tl-desc">Developed two AI agent projects exploring agent architectures, LLM integration, tool calling, agent memory, RAG, and Model Context Protocol (MCP). Continuously applying concepts from LangChain Academy coursework into independent Python applications on GitHub.</p>
-            <div class="tl-tags">
-              <span class="tl-tag">LangChain</span>
-              <span class="tl-tag">LangGraph</span>
-              <span class="tl-tag">Tool Calling</span>
-              <span class="tl-tag">RAG &amp; MCP</span>
-              <span class="tl-tag">Python</span>
-            </div>
+
+          <div class="dossier-list">
+            <article class="tl-item reveal">
+              <div class="tl-top">
+                <span class="tl-period">Ongoing</span>
+                <span class="tl-badge">Active</span>
+              </div>
+              <h3 class="tl-title">AI Agent Development &amp; LangChain Academy</h3>
+              <div class="tl-sub">Independent Projects · Python, LangChain &amp; LangGraph</div>
+              <p class="tl-desc">Developed two AI agent projects exploring agent architectures, LLM integration, tool calling, agent memory, RAG, and Model Context Protocol (MCP). Continuously applying concepts from LangChain Academy coursework into independent Python applications on GitHub.</p>
+              <div class="tl-tags">
+                <span class="tl-tag">LangChain</span>
+                <span class="tl-tag">LangGraph</span>
+                <span class="tl-tag">Tool Calling</span>
+                <span class="tl-tag">RAG &amp; MCP</span>
+                <span class="tl-tag">Python</span>
+              </div>
+            </article>
+
+            <article class="tl-item reveal d1">
+              <div class="tl-top">
+                <span class="tl-period">8–10 Builds</span>
+                <span class="tl-badge">Automation</span>
+              </div>
+              <h3 class="tl-title">Business Workflow Automation (n8n)</h3>
+              <div class="tl-sub">Independent Automation Projects</div>
+              <p class="tl-desc">Designed and implemented 8–10 workflow automations in n8n: webhook-based lead capture, CSV lead cleaning pipelines to detect invalid emails and remove duplicates, email and invoice tracking via Gmail triggers, and AI-assisted email and message drafting.</p>
+              <div class="tl-tags">
+                <span class="tl-tag">n8n</span>
+                <span class="tl-tag">Webhooks</span>
+                <span class="tl-tag">Gmail Triggers</span>
+                <span class="tl-tag">Data Processing</span>
+                <span class="tl-tag">REST APIs</span>
+              </div>
+            </article>
+
+            <article class="tl-item reveal d2">
+              <div class="tl-top">
+                <span class="tl-period">Mentoring</span>
+                <span class="tl-badge">Community</span>
+              </div>
+              <h3 class="tl-title">Independent Technical Learning &amp; Peer Teaching</h3>
+              <div class="tl-sub">Daffodil International University Peers</div>
+              <p class="tl-desc">Helped junior students understand programming fundamentals and core technical concepts while practicing clear explanations of problem-solving approaches.</p>
+              <div class="tl-tags">
+                <span class="tl-tag">Peer Teaching</span>
+                <span class="tl-tag">Problem Solving</span>
+                <span class="tl-tag">Programming Fundamentals</span>
+              </div>
+            </article>
           </div>
         </div>
 
-        <div class="tl-item reveal d1">
-          <div class="tl-left">
-            <span class="tl-period">8–10 Builds</span>
-            <span class="tl-badge">Automation</span>
+        <!-- Academic Background -->
+        <div>
+          <div class="dossier-col-head reveal">
+            <div class="section-eyebrow">Education</div>
+            <h2 class="dossier-col-title">Academic Background</h2>
           </div>
-          <div>
-            <h3 class="tl-title">Business Workflow Automation (n8n)</h3>
-            <div class="tl-sub">Independent Automation Projects</div>
-            <p class="tl-desc">Designed and implemented 8–10 workflow automations in n8n: webhook-based lead capture, CSV lead cleaning pipelines to detect invalid emails and remove duplicates, email and invoice tracking via Gmail triggers, and AI-assisted email and message drafting.</p>
-            <div class="tl-tags">
-              <span class="tl-tag">n8n</span>
-              <span class="tl-tag">Webhooks</span>
-              <span class="tl-tag">Gmail Triggers</span>
-              <span class="tl-tag">Data Processing</span>
-              <span class="tl-tag">REST APIs</span>
-            </div>
+
+          <div class="dossier-list">
+            <article class="tl-item reveal">
+              <div class="tl-top">
+                <span class="tl-period">Expected 2027</span>
+                <span class="tl-badge">Final Semester</span>
+              </div>
+              <h3 class="tl-title">Bachelor of Science in Software Engineering</h3>
+              <div class="tl-sub">Daffodil International University, Dhaka, Bangladesh</div>
+              <p class="tl-desc">Relevant areas of study include software engineering, programming, web development, and computer science, with a current focus on artificial intelligence, AI agent development, and practical software systems.</p>
+              <div class="tl-tags">
+                <span class="tl-tag">Software Engineering</span>
+                <span class="tl-tag">Artificial Intelligence</span>
+                <span class="tl-tag">Data Structures &amp; Algorithms</span>
+                <span class="tl-tag">Web Development</span>
+                <span class="tl-tag">Cybersecurity</span>
+              </div>
+            </article>
+
+            <article class="tl-item reveal d1">
+              <div class="tl-top">
+                <span class="tl-period">2021</span>
+                <span class="tl-badge">GPA 5.00 / 5.00</span>
+              </div>
+              <h3 class="tl-title">Higher Secondary Certificate (HSC)</h3>
+              <div class="tl-sub">Dhaka City College, Dhaka, Bangladesh</div>
+              <p class="tl-desc">Science stream (Mathematics, Physics, Chemistry).</p>
+            </article>
+
+            <article class="tl-item reveal d2">
+              <div class="tl-top">
+                <span class="tl-period">2019</span>
+                <span class="tl-badge">GPA 5.00 / 5.00</span>
+              </div>
+              <h3 class="tl-title">Secondary School Certificate (SSC)</h3>
+              <div class="tl-sub">Shahapur D. A. High School, Naogaon, Bangladesh</div>
+              <p class="tl-desc">Science stream.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TECHNICAL STACK (2x2 Bento Matrix) ─── -->
+  <section class="about-block" id="skills">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-eyebrow">Skills</div>
+        <h2 class="section-title">Technical Stack</h2>
+        <p class="section-sub">Core languages, AI frameworks, automation tooling, and security foundations used across my builds.</p>
+      </div>
+
+      <div class="skills-bento">
+        <div class="skill-group reveal">
+          <div class="skill-group-head">
+            <h3 class="skill-group-title">AI &amp; Agents</h3>
+            <span class="skill-group-num">01</span>
+          </div>
+          <div class="skill-pills">
+            <span class="skill-pill">LangChain</span>
+            <span class="skill-pill">LangGraph</span>
+            <span class="skill-pill">AI Agents</span>
+            <span class="skill-pill">Tool Calling</span>
+            <span class="skill-pill">RAG</span>
+            <span class="skill-pill">Agent Memory</span>
+            <span class="skill-pill">MCP</span>
+            <span class="skill-pill">Prompt Engineering</span>
           </div>
         </div>
 
-        <div class="tl-item reveal d2">
-          <div class="tl-left">
-            <span class="tl-period">Mentoring</span>
-            <span class="tl-badge">Community</span>
+        <div class="skill-group reveal d1">
+          <div class="skill-group-head">
+            <h3 class="skill-group-title">Automation &amp; APIs</h3>
+            <span class="skill-group-num">02</span>
           </div>
-          <div>
-            <h3 class="tl-title">Independent Technical Learning &amp; Peer Teaching</h3>
-            <div class="tl-sub">Daffodil International University Peers</div>
-            <p class="tl-desc">Helped junior students understand programming fundamentals and core technical concepts while practicing clear explanations of problem-solving approaches.</p>
-            <div class="tl-tags">
-              <span class="tl-tag">Peer Teaching</span>
-              <span class="tl-tag">Problem Solving</span>
-              <span class="tl-tag">Programming Fundamentals</span>
-            </div>
+          <div class="skill-pills">
+            <span class="skill-pill">n8n Workflow Automation</span>
+            <span class="skill-pill">Webhooks</span>
+            <span class="skill-pill">Gmail Triggers</span>
+            <span class="skill-pill">REST APIs</span>
+            <span class="skill-pill">Third-Party API Integration</span>
+            <span class="skill-pill">JSON</span>
+            <span class="skill-pill">Data Processing</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal d2">
+          <div class="skill-group-head">
+            <h3 class="skill-group-title">Languages &amp; Web</h3>
+            <span class="skill-group-num">03</span>
+          </div>
+          <div class="skill-pills">
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">JavaScript</span>
+            <span class="skill-pill">C</span>
+            <span class="skill-pill">C++</span>
+            <span class="skill-pill">HTML</span>
+            <span class="skill-pill">CSS</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal d3">
+          <div class="skill-group-head">
+            <h3 class="skill-group-title">Tools &amp; Security</h3>
+            <span class="skill-group-num">04</span>
+          </div>
+          <div class="skill-pills">
+            <span class="skill-pill">Git &amp; GitHub</span>
+            <span class="skill-pill">VS Code</span>
+            <span class="skill-pill">Figma</span>
+            <span class="skill-pill">TryHackMe &amp; Forensics</span>
+            <span class="skill-pill">Kali Linux &amp; CLI</span>
           </div>
         </div>
       </div>
@@ -730,10 +1087,14 @@ footer {
   </section>
 
   <!-- ─── CERTIFICATIONS ─── -->
-  <section class="about-block" id="certifications">
+  <section class="about-block alt" id="certifications">
     <div class="container">
-      <div class="section-eyebrow reveal">Certifications</div>
-      <h2 class="block-title reveal d1">Completed Courses &amp; Credentials</h2>
+      <div class="section-head reveal">
+        <div class="section-eyebrow">Certifications</div>
+        <h2 class="section-title">Completed Courses &amp; Credentials</h2>
+        <p class="section-sub">Structured training in machine learning, LangGraph agents, n8n automation, Python, and frontend engineering.</p>
+      </div>
+
       <div class="cert-grid">
         <article class="cert-card reveal">
           <div class="cert-badge">DeepLearning.AI · Coursera</div>
@@ -792,90 +1153,63 @@ footer {
     </div>
   </section>
 
-  <!-- ─── SKILLS MATRIX ─── -->
-  <section class="about-block alt" id="skills">
-    <div class="container">
-      <div class="section-eyebrow reveal">Skills</div>
-      <h2 class="block-title reveal d1">Technical Stack</h2>
-      <div class="skills-matrix">
-        <div class="skill-group reveal">
-          <h3 class="skill-group-title">AI &amp; Agents</h3>
-          <ul class="skill-list">
-            <li>LangChain &amp; LangGraph</li>
-            <li>AI Agents &amp; Tool Calling</li>
-            <li>RAG &amp; Agent Memory</li>
-            <li>MCP &amp; Prompt Engineering</li>
-          </ul>
-        </div>
-
-        <div class="skill-group reveal d1">
-          <h3 class="skill-group-title">Automation &amp; APIs</h3>
-          <ul class="skill-list">
-            <li>n8n Workflow Automation</li>
-            <li>Webhooks &amp; Gmail Triggers</li>
-            <li>REST &amp; Third-Party APIs</li>
-            <li>JSON &amp; Data Processing</li>
-          </ul>
-        </div>
-
-        <div class="skill-group reveal d2">
-          <h3 class="skill-group-title">Languages &amp; Web</h3>
-          <ul class="skill-list">
-            <li>Python</li>
-            <li>JavaScript</li>
-            <li>C &amp; C++</li>
-            <li>HTML &amp; CSS</li>
-          </ul>
-        </div>
-
-        <div class="skill-group reveal d3">
-          <h3 class="skill-group-title">Tools &amp; Security</h3>
-          <ul class="skill-list">
-            <li>Git &amp; GitHub</li>
-            <li>VS Code &amp; Figma</li>
-            <li>TryHackMe &amp; Forensics</li>
-            <li>Kali Linux &amp; CLI</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── WORKING PRINCIPLES ─── -->
+  <!-- ─── PRINCIPLES & AREAS OF INTEREST ─── -->
   <section class="about-block" id="principles">
     <div class="container">
-      <div class="section-eyebrow reveal">Principles</div>
-      <h2 class="block-title reveal d1">How I Approach Engineering</h2>
-      <div class="principles-grid">
-        <article class="principle-card reveal">
-          <div class="principle-num">01</div>
-          <h3 class="principle-title">Understand the bottleneck first</h3>
-          <p class="principle-desc">Before writing code or wiring up an LLM, I map the inputs, outputs, and edge cases. A clear diagram saves hours of rework later.</p>
-        </article>
-
-        <article class="principle-card reveal d1">
-          <div class="principle-num">02</div>
-          <h3 class="principle-title">Prefer simple, inspectable workflows</h3>
-          <p class="principle-desc">If a deterministic script or webhook solves the problem reliably, use it. Reserve LLMs for steps that genuinely need language reasoning.</p>
-        </article>
-
-        <article class="principle-card reveal d2">
-          <div class="principle-num">03</div>
-          <h3 class="principle-title">Build for maintainability</h3>
-          <p class="principle-desc">Clean folder structure, clear error handling, and concise documentation make a system useful long after the initial demo.</p>
-        </article>
+      <div class="section-head reveal">
+        <div class="section-eyebrow">Principles &amp; Focus</div>
+        <h2 class="section-title">How I Approach Engineering</h2>
       </div>
 
-      <div class="reveal d2" style="margin-top: 40px;">
-        <div class="section-eyebrow">Areas of Interest</div>
-        <div class="tag-row" style="margin-top: 8px;">
-          <span class="tag">AI Agent Development</span>
-          <span class="tag">Agentic AI Systems</span>
-          <span class="tag">Applied Artificial Intelligence</span>
-          <span class="tag">AI Automation</span>
-          <span class="tag">Software Engineering</span>
-          <span class="tag">Cybersecurity</span>
+      <div class="closing-grid">
+        <div class="principles-stack">
+          <article class="principle-card reveal">
+            <div class="principle-num">01</div>
+            <div>
+              <h3 class="principle-title">Understand the bottleneck first</h3>
+              <p class="principle-desc">Before writing code or wiring up an LLM, I map the inputs, outputs, and edge cases. A clear diagram saves hours of rework later.</p>
+            </div>
+          </article>
+
+          <article class="principle-card reveal d1">
+            <div class="principle-num">02</div>
+            <div>
+              <h3 class="principle-title">Prefer simple, inspectable workflows</h3>
+              <p class="principle-desc">If a deterministic script or webhook solves the problem reliably, use it. Reserve LLMs for steps that genuinely need language reasoning.</p>
+            </div>
+          </article>
+
+          <article class="principle-card reveal d2">
+            <div class="principle-num">03</div>
+            <div>
+              <h3 class="principle-title">Build for maintainability</h3>
+              <p class="principle-desc">Clean folder structure, clear error handling, and concise documentation make a system useful long after the initial demo.</p>
+            </div>
+          </article>
         </div>
+
+        <aside class="interests-panel reveal d1">
+          <div>
+            <div class="section-eyebrow" style="margin-bottom: 10px;">Areas of Interest</div>
+            <h3 class="interests-panel-title">Where I'm focused next</h3>
+          </div>
+          <p class="interests-panel-copy">Exploring reliable agent architectures, tool protocols, and practical automation systems alongside foundational software engineering and cybersecurity.</p>
+          <div class="tag-row">
+            <span class="tag">AI Agent Development</span>
+            <span class="tag">Agentic AI Systems</span>
+            <span class="tag">Applied Artificial Intelligence</span>
+            <span class="tag">AI Automation</span>
+            <span class="tag">Software Engineering</span>
+            <span class="tag">Cybersecurity</span>
+          </div>
+          <div class="interests-cta">
+            <a href="index.html#contact" class="btn-primary">
+              Get in Touch
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="index.html#cases" class="btn-outline">View Projects</a>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
@@ -896,11 +1230,39 @@ footer {
 </footer>
 
 <script>
-/* Navbar scroll */
+/* Navbar scroll & active section link */
 const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
+const navLinks = document.querySelectorAll('.nav-link');
+const sectionIds = ['overview', 'dossier', 'skills', 'certifications', 'principles'];
+
+function updateNav() {
   navbar.classList.toggle('scrolled', window.scrollY > 30);
-}, { passive: true });
+  let activeId = 'overview';
+  for (const id of sectionIds) {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= 160) activeId = id;
+  }
+  navLinks.forEach((link) => {
+    link.classList.toggle('active', link.getAttribute('href') === '#' + activeId);
+  });
+}
+window.addEventListener('scroll', updateNav, { passive: true });
+updateNav();
+
+/* Mobile menu */
+const mobileToggle = document.getElementById('mobileToggle');
+const navMenu = document.getElementById('navLinks');
+function closeMenu() {
+  navMenu.classList.remove('open');
+  mobileToggle.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+mobileToggle.addEventListener('click', () => {
+  const isOpen = navMenu.classList.toggle('open');
+  mobileToggle.setAttribute('aria-expanded', String(isOpen));
+  document.body.style.overflow = isOpen ? 'hidden' : '';
+});
+navLinks.forEach((l) => l.addEventListener('click', closeMenu));
 
 /* Scroll reveal */
 const revealObserver = new IntersectionObserver((entries) => {
@@ -920,7 +1282,7 @@ document.querySelectorAll('.reveal').forEach((el) => {
   }
 });
 
-/* Directed Agent Signal Graph Background */
+/* Directed Agent Signal Graph Background (Matched to Home Page) */
 (function initSignalGraph() {
   const canvas = document.getElementById('bgCanvas');
   if (!canvas) return;
@@ -943,7 +1305,7 @@ document.querySelectorAll('.reveal').forEach((el) => {
   function buildTopology() {
     const cols = Math.ceil(width / GRID) + 2;
     const rows = Math.ceil(height / GRID) + 4;
-    const routeCount = width < 768 ? 5 : 9;
+    const routeCount = width < 768 ? 5 : 10;
     const nodeMap = new Map();
     routes = [];
     pulses = [];
@@ -988,7 +1350,7 @@ document.querySelectorAll('.reveal').forEach((el) => {
     }
 
     nodes = Array.from(nodeMap.values());
-    const pulseCount = Math.min(routes.length, width < 768 ? 4 : 6);
+    const pulseCount = Math.min(routes.length, width < 768 ? 4 : 7);
     for (let i = 0; i < pulseCount; i++) {
       pulses.push({
         routeIdx: i % routes.length,

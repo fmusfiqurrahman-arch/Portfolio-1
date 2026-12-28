@@ -58,7 +58,7 @@
     '.hero-role', '.hero-meta-item', '.hero-portrait-card', '.hero-portrait-footer',
     '.section-eyebrow', '.svc-card', '.case-item', '.snapshot-card', '.process-step',
     '.contact-card', '.contact-form-box', '.cert-card', '.skill-group',
-    '.principle-card', '.tag', '.case-tag', '.fact-item', '.tl-item', 'nav', 'footer'
+    '.principle-card', '.interests-panel', '.tag', '.case-tag', '.fact-item', '.tl-item', 'nav', 'footer'
   ].join(',');
 
   let domLedges = [];
